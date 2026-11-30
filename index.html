@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudShop - Online Shopping</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .banner {
+            background: #2563eb;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 200px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px #ddd;
+        }
+
+        .icon {
+            font-size: 70px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CloudShop</h1>
+    <p>Shopping Cart: <span id="cart">0</span></p>
+</header>
+
+<div class="banner">
+    <h1>Welcome to CloudShop</h1>
+    <p>Hosted on Google Cloud Storage</p>
+</div>
+
+<div class="products">
+
+    <div class="card">
+        <div class="icon">💻</div>
+        <h2>Laptop</h2>
+        <p>₹55,000</p>
+        <button onclick="addToCart(55000)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="icon">📱</div>
+        <h2>Smartphone</h2>
+        <p>₹25,000</p>
+        <button onclick="addToCart(25000)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎧</div>
+        <h2>Headphones</h2>
+        <p>₹2,500</p>
+        <button onclick="addToCart(2500)">
+            Add to Cart
+        </button>
+    </div>
+
+</div>
+
+<center>
+    <h2>Total: ₹<span id="total">0</span></h2>
+    <button onclick="clearCart()">Clear Cart</button>
+    <br><br>
+</center>
+
+<footer>
+    Powered by Google Cloud Storage
+</footer>
+
+<script>
+    let cart = 0;
+    let total = 0;
+
+    function addToCart(price) {
+        cart++;
+        total += price;
+
+        document.getElementById("cart").innerText = cart;
+        document.getElementById("total").innerText = total;
+    }
+
+    function clearCart() {
+        cart = 0;
+        total = 0;
+
+        document.getElementById("cart").innerText = 0;
+        document.getElementById("total").innerText = 0;
+    }
+</script>
+
+</body>
+</html>
